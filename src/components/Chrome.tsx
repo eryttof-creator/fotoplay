@@ -27,6 +27,7 @@ export function ThemeToggle() {
   return (
     <button
       aria-label="Alternar tema"
+      aria-pressed={dark}
       className="press flex h-10 w-10 items-center justify-center rounded-xl border-2 border-ink bg-card shadow-pop-sm"
       onClick={() => {
         const d = !dark;

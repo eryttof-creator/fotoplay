@@ -65,7 +65,7 @@ function Home() {
             <p className="mt-5 max-w-md text-lg text-muted-foreground">
               Crie uma sala, mande o código e jogue em tempo real — com a cara de cada um no lugar das peças.
             </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2">
               <Button variant="pop" size="xl" onClick={() => setMode("create")}>
                 <Plus /> CRIAR SALA
               </Button>
@@ -118,7 +118,7 @@ function Home() {
           <h2 className="mb-6 flex items-center gap-2 text-3xl font-extrabold md:text-4xl">
             <Sparkles className="h-7 w-7 text-primary" /> Novidades
           </h2>
-          <div className="grid gap-4 md:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {NEWS.map((n) => {
               const inner = (
                 <>

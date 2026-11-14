@@ -116,6 +116,7 @@ export function ProfileEditor({
                 type="button"
                 key={k}
                 aria-label={`Avatar ${e}`}
+                aria-pressed={draft.avatar === k}
                 onClick={() => setDraft((d) => ({ ...d, avatar: k }))}
                 className={cn(
                   `av-${k} flex aspect-square items-center justify-center rounded-full border-2 text-2xl transition-transform`,

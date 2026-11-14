@@ -69,6 +69,7 @@ function FriendsHub() {
   const [activeTab, setActiveTab] = useState<Tab>("amigos");
   const [term, setTerm] = useState("");
   const [results, setResults] = useState<Array<any>>([]);
+  const [hasSearched, setHasSearched] = useState(false);
   const [busy, setBusy] = useState(false);
   const prefs = { favorites: data?.favorites ?? [], blocked: data?.blocked ?? [] };
 
@@ -280,6 +281,7 @@ function FriendsHub() {
             {/* Tabs Bar */}
             <div className="flex flex-wrap gap-2 border-b-2 border-ink/20 pb-3">
               <button
+                aria-pressed={activeTab === "amigos"}
                 onClick={() => setActiveTab("amigos")}
                 className={`press flex items-center gap-2 rounded-2xl border-2 px-4 py-2 font-bold text-sm transition-all ${
                   activeTab === "amigos"
@@ -290,6 +292,7 @@ function FriendsHub() {
                 <Users className="h-4 w-4" /> Todos ({allFriends.length})
               </button>
               <button
+                aria-pressed={activeTab === "favoritos"}
                 onClick={() => setActiveTab("favoritos")}
                 className={`press flex items-center gap-2 rounded-2xl border-2 px-4 py-2 font-bold text-sm transition-all ${
                   activeTab === "favoritos"
@@ -300,6 +303,7 @@ function FriendsHub() {
                 <Star className="h-4 w-4" /> Favoritos ({favoriteFriends.length})
               </button>
               <button
+                aria-pressed={activeTab === "solicitacoes"}
                 onClick={() => setActiveTab("solicitacoes")}
                 className={`press relative flex items-center gap-2 rounded-2xl border-2 px-4 py-2 font-bold text-sm transition-all ${
                   activeTab === "solicitacoes"
@@ -315,6 +319,7 @@ function FriendsHub() {
                 )}
               </button>
               <button
+                aria-pressed={activeTab === "convites"}
                 onClick={() => void openInvitesTab()}
                 className={`press relative flex items-center gap-2 rounded-2xl border-2 px-4 py-2 font-bold text-sm transition-all ${
                   activeTab === "convites"
@@ -330,6 +335,7 @@ function FriendsHub() {
                 )}
               </button>
               <button
+                aria-pressed={activeTab === "adicionar"}
                 onClick={() => setActiveTab("adicionar")}
                 className={`press flex items-center gap-2 rounded-2xl border-2 px-4 py-2 font-bold text-sm transition-all ${
                   activeTab === "adicionar"
@@ -340,6 +346,7 @@ function FriendsHub() {
                 <UserPlus className="h-4 w-4" /> Pesquisar @usuário
               </button>
               <button
+                aria-pressed={activeTab === "bloqueados"}
                 onClick={() => setActiveTab("bloqueados")}
                 className={`press flex items-center gap-2 rounded-2xl border-2 px-4 py-2 font-bold text-sm transition-all ${
                   activeTab === "bloqueados"
@@ -408,6 +415,7 @@ function FriendsHub() {
                                 <button
                                   type="button"
                                   onClick={() => handleToggleFavorite(friend.id)}
+                                  aria-label={isFav ? "Remover dos favoritos" : "Marcar como favorito"}
                                   title={isFav ? "Remover dos favoritos" : "Marcar como favorito"}
                                   className="press text-muted-foreground hover:text-sun"
                                 >
@@ -683,6 +691,7 @@ function FriendsHub() {
                         const { data: res, error } = await supabase.rpc("search_players", { term });
                         if (error) throw error;
                         setResults((res ?? []).filter((x) => x.id !== user?.id && !prefs.blocked.includes(x.id)));
+                        setHasSearched(true);
                       });
                     }}
                   >
@@ -690,7 +699,12 @@ function FriendsHub() {
                       aria-label="Pesquisar @usuário"
                       placeholder="Ex: @erick ou nome..."
                       value={term}
-                      onChange={(e) => setTerm(e.target.value)}
+                      disabled={busy}
+                      onChange={(e) => {
+                        setTerm(e.target.value);
+                        setResults([]);
+                        setHasSearched(false);
+                      }}
                       required
                       className="h-12 text-base"
                     />
@@ -699,6 +713,18 @@ function FriendsHub() {
                     </Button>
                   </form>
                 </div>
+
+                {hasSearched && results.length === 0 && (
+                  <div
+                    role="status"
+                    className="rounded-3xl border-2 border-dashed border-ink/30 bg-card p-8 text-center"
+                  >
+                    <h4 className="font-bold">Nenhum jogador encontrado</h4>
+                    <p className="mt-1 text-sm text-muted-foreground">
+                      Confira o @usuário ou tente pesquisar pelo nome.
+                    </p>
+                  </div>
+                )}
 
                 {results.length > 0 && (
                   <div className="space-y-3">

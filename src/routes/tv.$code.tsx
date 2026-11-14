@@ -179,6 +179,8 @@ function TvScreenPage() {
             size="icon"
             className="text-slate-300 hover:text-white"
             onClick={sound.toggle}
+            aria-label={sound.on ? "Silenciar sons" : "Ativar sons"}
+            aria-pressed={sound.on}
             title={sound.on ? "Silenciar sons" : "Ativar sons"}
           >
             {sound.on ? <Volume2 className="h-6 w-6" /> : <VolumeX className="h-6 w-6 text-destructive" />}
@@ -188,7 +190,9 @@ function TvScreenPage() {
             size="icon"
             className="text-slate-300 hover:text-white"
             onClick={toggleFullscreen}
-            title="Tela cheia"
+            aria-label={isFullscreen ? "Sair da tela cheia" : "Ativar tela cheia"}
+            aria-pressed={isFullscreen}
+            title={isFullscreen ? "Sair da tela cheia" : "Ativar tela cheia"}
           >
             <Maximize2 className="h-6 w-6" />
           </Button>
