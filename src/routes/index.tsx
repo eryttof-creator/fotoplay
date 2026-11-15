@@ -1,6 +1,18 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Plus, LogIn, Users, Sparkles, Shield, Camera, RefreshCw, Tv, Bot } from "lucide-react";
+import {
+  Plus,
+  LogIn,
+  Users,
+  Sparkles,
+  Shield,
+  Camera,
+  RefreshCw,
+  Tv,
+  Bot,
+  Smartphone,
+  Search,
+} from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -30,6 +42,16 @@ const NEWS: { icon: typeof Tv; title: string; text: string; to?: string; action?
   { icon: Bot, title: "Mais robôs no modo solo", text: "Agora as partidas solo começam com 3 robôs, respeitando o limite de cada jogo.", action: "solo" },
   { icon: Users, title: "Sistema de Amizades", text: "Crie seu @usuário exclusivo, adicione amigos e convide direto pras salas.", to: "/amigos" },
   { icon: Camera, title: "Fotos protegidas", text: "Só quem está na mesma sala consegue ver a sua foto de jogador.", to: "/perfil" },
+  {
+    icon: Smartphone,
+    title: "Melhor no celular",
+    text: "A tela inicial agora organiza os principais botões e as novidades em um formato mais confortável para celular e tablet.",
+  },
+  {
+    icon: Search,
+    title: "Busca e acessibilidade aprimoradas",
+    text: "Na busca, você sabe quando não há resultados; os controles mostram o que está selecionado e o app respeita sua preferência por menos movimento.",
+  },
 ];
 
 function Home() {
@@ -118,7 +140,7 @@ function Home() {
           <h2 className="mb-6 flex items-center gap-2 text-3xl font-extrabold md:text-4xl">
             <Sparkles className="h-7 w-7 text-primary" /> Novidades
           </h2>
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {NEWS.map((n) => {
               const inner = (
                 <>
@@ -127,11 +149,25 @@ function Home() {
                   <p className="mt-1 text-sm text-muted-foreground">{n.text}</p>
                 </>
               );
-              const cls = "press block rounded-3xl border-2 border-ink bg-card p-5 text-left shadow-pop-sm transition-transform hover:-translate-y-1";
+              const cardClass = "rounded-3xl border-2 border-ink bg-card p-5 text-left shadow-pop-sm";
+              const interactiveClass = `press block ${cardClass} transition-transform hover:-translate-y-1`;
               return n.to ? (
-                <Link key={n.title} to={n.to} className={cls}>{inner}</Link>
+                <Link key={n.title} to={n.to} className={interactiveClass}>
+                  {inner}
+                </Link>
+              ) : n.action ? (
+                <button
+                  key={n.title}
+                  type="button"
+                  onClick={() => setMode(n.action ?? null)}
+                  className={interactiveClass}
+                >
+                  {inner}
+                </button>
               ) : (
-                <button key={n.title} type="button" onClick={() => setMode(n.action ?? null)} className={cls}>{inner}</button>
+                <article key={n.title} className={cardClass}>
+                  {inner}
+                </article>
               );
             })}
           </div>
