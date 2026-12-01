@@ -378,7 +378,7 @@ function Match({ room, players, me, offset, secrets, refresh }: { room: RoomRow;
     }
     const t = setTimeout(() => {
       botStep({ data: { roomId: room.id } })
-        .then((r) => { if (!r?.acted && room.game === "mime") setBotTick((n) => n + 1); })
+        .then((r) => { if (!r?.acted && ["mime", "stop", "draw", "guess"].includes(room.game)) setBotTick((n) => n + 1); })
         .catch(() => {});
     }, delay);
     return () => clearTimeout(t);

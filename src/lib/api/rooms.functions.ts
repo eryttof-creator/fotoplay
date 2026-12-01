@@ -41,7 +41,7 @@ function checkPhoto(uid: string, path: string | null) {
 
 export const createRoom = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d) => profileInput.extend({ bots: z.number().int().min(0).max(3).default(0) }).parse(d))
+  .inputValidator((d) => profileInput.extend({ bots: z.number().int().min(0).max(7).default(0) }).parse(d))
   .handler(async ({ data, context }) => {
     checkPhoto(context.userId, data.photo_path);
     const db = await admin();
@@ -63,7 +63,7 @@ export const createRoom = createServerFn({ method: "POST" })
 
 function botRow(roomId: string, index: number) {
   return {
-    room_id: roomId, user_id: crypto.randomUUID(), nickname: BOT_NAMES[index % BOT_NAMES.length]!,
+    room_id: roomId, user_id: crypto.randomUUID(), nickname: BOT_NAMES[index % BOT_NAMES.length] ?? "Robô",
     avatar: BOT_AVATAR, photo_path: null, ready: true, is_bot: true,
   };
 }
@@ -226,7 +226,7 @@ export const selectGame = createServerFn({ method: "POST" })
   });
 
 async function startFresh(db: any, room: any, players: any[], game: GameId, prev?: any) {
-  const refs: PlayerRef[] = players.map((p) => ({ id: p.user_id, nickname: p.nickname, photo_path: p.photo_path, avatar: p.avatar }));
+  const refs: PlayerRef[] = players.map((p) => ({ id: p.user_id, nickname: p.nickname, photo_path: p.photo_path, avatar: p.avatar, is_bot: !!p.is_bot }));
   const res = initGame(game, { players: refs, secrets: {}, now: Date.now(), prev });
   await db.from("room_secrets").delete().eq("room_id", room.id);
   await writeSecrets(db, room.id, res.secrets);
@@ -307,7 +307,7 @@ async function runAction(db: any, roomId: string, uid: string | ((room: any, pla
     const refs: PlayerRef[] = ids
       .map((id) => players.find((p) => p.user_id === id))
       .filter(Boolean)
-      .map((p: any) => ({ id: p.user_id, nickname: p.nickname, photo_path: p.photo_path, avatar: p.avatar }));
+      .map((p: any) => ({ id: p.user_id, nickname: p.nickname, photo_path: p.photo_path, avatar: p.avatar, is_bot: !!p.is_bot }));
     const { data: secRows } = await db.from("room_secrets").select("*").eq("room_id", room.id);
     const secrets: Secrets = {};
     (secRows ?? []).forEach((r: any) => (secrets[`${r.user_id}:${r.kind}`] = r.data));

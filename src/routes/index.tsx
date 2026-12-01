@@ -39,7 +39,7 @@ export const Route = createFileRoute("/")({
 
 const NEWS: { icon: typeof Tv; title: string; text: string; to?: string; action?: "solo" }[] = [
   { icon: Tv, title: "Modo Televisão", text: "Use sua TV como segunda tela no Quiz da Galera e responda pelo celular!", to: "/tv" },
-  { icon: Bot, title: "Mais robôs no modo solo", text: "Agora as partidas solo começam com 3 robôs, respeitando o limite de cada jogo.", action: "solo" },
+  { icon: Bot, title: "Mais robôs no modo solo", text: "Escolha até 7 robôs e jogue todos os minijogos, respeitando o limite de cada um.", action: "solo" },
   { icon: Users, title: "Sistema de Amizades", text: "Crie seu @usuário exclusivo, adicione amigos e convide direto pras salas.", to: "/amigos" },
   { icon: Camera, title: "Fotos protegidas", text: "Só quem está na mesma sala consegue ver a sua foto de jogador.", to: "/perfil" },
   {
@@ -59,6 +59,7 @@ function Home() {
   const { profile, save } = useMyProfile();
   const [mode, setMode] = useState<"create" | "join" | "solo" | null>(null);
   const [code, setCode] = useState("");
+  const [botCount, setBotCount] = useState(7);
   const [lastRoom, setLastRoom] = useState<string | null>(null);
   const navigate = useNavigate();
 
@@ -180,10 +181,11 @@ function Home() {
             <DialogTitle className="font-display text-2xl">{mode === "create" ? "Criar sala" : mode === "solo" ? "Jogar contra robôs" : "Entrar em uma sala"}</DialogTitle>
             <DialogDescription>
               {mode === "solo"
-                ? "Você entra numa sala com três robôs. Ao escolher um jogo com limite menor, os robôs se ajustam automaticamente."
+                ? "Os robôs se ajustam ao limite do jogo escolhido."
                 : "Escolha seu apelido e sua foto — ela vai virar sua peça nos jogos."}
             </DialogDescription>
           </DialogHeader>
+          {mode === "solo" && <label className="flex flex-col gap-2"><span className="text-sm font-medium">Quantidade de robôs: {botCount}</span><Input aria-label="Quantidade de robôs" type="number" min={1} max={7} value={botCount} onChange={(e) => setBotCount(Math.max(1, Math.min(7, Number(e.target.value) || 1)))} /></label>}
           {profile && mode && (
             <ProfileEditor
               key={mode}
@@ -207,7 +209,7 @@ function Home() {
                 await save(p);
                 const res =
                   mode !== "join"
-                    ? await createRoom({ data: { ...p, bots: mode === "solo" ? 3 : 0 } })
+                    ? await createRoom({ data: { ...p, bots: mode === "solo" ? botCount : 0 } })
                     : await joinRoom({ data: { ...p, code } });
                 navigate({ to: "/sala/$code", params: { code: res.code } });
               }}

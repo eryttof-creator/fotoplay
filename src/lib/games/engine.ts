@@ -1,11 +1,14 @@
 // Pure, server-authoritative game rules. Every move is validated here before being saved.
 export type GameId = "tictactoe" | "memory" | "rps" | "guess" | "whoami" | "reaction" | "stop" | "quiz" | "draw" | "truth" | "mime" | "hangman";
 
+import { BOT_PICTURES } from "./bot-content";
+
 export interface PlayerRef {
   id: string;
   nickname: string;
   photo_path: string | null;
   avatar: string;
+  is_bot?: boolean;
 }
 
 export type Secrets = Record<string, unknown>; // key `${userId}:${kind}`
@@ -523,7 +526,8 @@ export function applyAction(game: GameId, ctx: Ctx, uid: string, type: string, p
         if (s.phase !== "upload") fail("A foto já foi enviada.");
         const path = String(payload?.path ?? "");
         const answer = String(payload?.answer ?? "").trim();
-        if (!path.startsWith(`${uid}/`)) fail("Foto inválida.");
+        const botPicture = ps.find((p) => p.id === uid)?.is_bot && BOT_PICTURES.some((p) => p.path === path && p.answer === answer);
+        if (!path.startsWith(`${uid}/`) && !botPicture) fail("Foto inválida.");
         if (normalize(answer).length < 2) fail("Escreva a resposta certa.");
         s.phase = "guessing";
         s.photoPath = path;

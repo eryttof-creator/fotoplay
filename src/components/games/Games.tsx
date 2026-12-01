@@ -9,6 +9,7 @@ import { AVATARS } from "@/lib/games/catalog";
 import type { PlayerRow } from "@/lib/useRoom";
 import { cn } from "@/lib/utils";
 import { playSound } from "@/lib/sounds";
+import { BOT_PICTURES } from "@/lib/games/bot-content";
 
 export interface GameProps {
   state: any;
@@ -246,7 +247,9 @@ function useCountdown(endsAt: number, offset: number) {
 }
 export function GuessPhoto({ state, players, me, act, offset }: GameProps) {
   const isPresenter = state.presenter === me;
-  const url = useSignedUrl(state.photoPath);
+  const isBotPicture = BOT_PICTURES.some((picture) => picture.path === state.photoPath);
+  const signedUrl = useSignedUrl(isBotPicture ? null : state.photoPath);
+  const url = isBotPicture ? state.photoPath : signedUrl;
   const left = useCountdown(state.endsAt, offset);
   const [file, setFile] = useState<File | null>(null);
   const [answer, setAnswer] = useState("");

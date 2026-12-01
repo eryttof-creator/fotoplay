@@ -39,3 +39,4 @@ use the editor.
 - Sound effects use gesture-unlocked browser Web Audio with a persisted mute preference, avoiding downloads and blocked autoplay.
 - Shared authentication state is owned by AuthProvider in the root; email accounts coexist with existing visitors, and sign-out clears protected query caches.
 - Legal content uses dedicated public routes and the root Footer so credits remain consistent across pages.
+- Robots use curated content and engine-validated server moves for every room game; public robot pictures require an allowlisted path and a server-derived robot identity.

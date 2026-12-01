@@ -7,3 +7,4 @@
 - [x] Tela TV e controles individuais com sincronização em tempo real e proteção de respostas.
 - [x] Validar permissões, fluxos reais e telas de celular/desktop.
 - [x] Concluir validação de contas por e-mail, amizades e convites.
+- [ ] Ampliar quantidade e suporte de robôs para todos os minijogos e testar partidas solo.
