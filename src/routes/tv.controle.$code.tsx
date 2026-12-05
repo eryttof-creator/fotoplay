@@ -321,7 +321,7 @@ function TvControllerPage() {
               )}
 
               <p className="mt-4 text-xs text-muted-foreground">
-                Aguarde a próxima pergunta ser iniciada na TV.
+                A próxima pergunta começará automaticamente na TV em instantes!
               </p>
             </div>
           )}

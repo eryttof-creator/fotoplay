@@ -18,46 +18,167 @@ function newCode() {
 
 export const TV_QUIZ_QUESTIONS = [
   {
-    prompt: "Qual destes animais é conhecido por dormir mais de 18 horas por dia?",
-    options: ["Preguiça", "Koala", "Gato", "Leão"],
+    prompt: "Qual é a maior floresta tropical do mundo?",
+    options: ["Mata Atlântica", "Floresta Amazônica", "Floresta do Congo", "Taiga Siberiana"],
     correctIndex: 1,
   },
   {
-    prompt: "Em qual continente fica o Deserto do Saara?",
-    options: ["Ásia", "América", "África", "Oceania"],
-    correctIndex: 2,
-  },
-  {
-    prompt: "Quem pintou a célebre obra 'Mona Lisa'?",
-    options: ["Michelangelo", "Leonardo da Vinci", "Vincent van Gogh", "Pablo Picasso"],
+    prompt: "Em que ano o Brasil sediou a Copa do Mundo pela última vez?",
+    options: ["2010", "2014", "2018", "2022"],
     correctIndex: 1,
   },
   {
-    prompt: "Quantos corações tem um polvo?",
-    options: ["1 coração", "2 corações", "3 corações", "Nenhum"],
+    prompt: "Qual planeta é conhecido como o Planeta Vermelho?",
+    options: ["Vênus", "Marte", "Júpiter", "Saturno"],
+    correctIndex: 1,
+  },
+  {
+    prompt: "Qual é o maior estado do Brasil em território?",
+    options: ["Bahia", "Mato Grosso", "Amazonas", "Pará"],
     correctIndex: 2,
   },
   {
-    prompt: "Qual é o elemento químico mais abundante no universo?",
-    options: ["Oxigênio", "Hélio", "Carbono", "Hidrogênio"],
+    prompt: "Quantos lados tem um hexágono?",
+    options: ["5 lados", "6 lados", "7 lados", "8 lados"],
+    correctIndex: 1,
+  },
+  {
+    prompt: "Qual destes personagens NÃO é da Turma da Mônica?",
+    options: ["Cebolinha", "Cascão", "Magali", "Senninha"],
     correctIndex: 3,
   },
   {
-    prompt: "Qual videogame foi o mais vendido de todos os tempos?",
-    options: ["Minecraft", "Tetris", "Grand Theft Auto V", "Super Mario Bros."],
-    correctIndex: 0,
+    prompt: "Qual é o país mais populoso do mundo atualmente?",
+    options: ["China", "Estados Unidos", "Índia", "Indonésia"],
+    correctIndex: 2,
   },
   {
-    prompt: "Quem inventou o avião 14-Bis?",
-    options: ["Irmãos Wright", "Santos Dumont", "Thomas Edison", "Nikola Tesla"],
+    prompt: "Em qual cidade brasileira fica o Cristo Redentor?",
+    options: ["São Paulo", "Salvador", "Rio de Janeiro", "Belo Horizonte"],
+    correctIndex: 2,
+  },
+  {
+    prompt: "Qual fruta dá origem ao chocolate?",
+    options: ["Café", "Cacau", "Guaraná", "Cupuaçu"],
     correctIndex: 1,
   },
   {
-    prompt: "Qual oceano banha o litoral leste do Brasil?",
-    options: ["Pacífico", "Índico", "Atlântico", "Ártico"],
+    prompt: "Qual é o animal terrestre mais rápido do mundo?",
+    options: ["Leão", "Guepardo (Chita)", "Cavalo", "Lobo"],
+    correctIndex: 1,
+  },
+  {
+    prompt: "Qual instrumento musical possui 88 teclas em seu formato padrão?",
+    options: ["Acordeão", "Piano", "Órgão portátil", "Xilofone"],
+    correctIndex: 1,
+  },
+  {
+    prompt: "Em qual esporte se usa o termo 'strike' ao derrubar todos os pinos?",
+    options: ["Golfe", "Boliche", "Tênis", "Beisebol"],
+    correctIndex: 1,
+  },
+  {
+    prompt: "Qual filme da Pixar mostra emoções controlando a mente?",
+    options: ["Divertida Mente", "Soul", "Viva: A Vida é uma Festa", "Toy Story"],
+    correctIndex: 0,
+  },
+  {
+    prompt: "Quantos minutos têm 2 horas e meia?",
+    options: ["120 minutos", "140 minutos", "150 minutos", "180 minutos"],
     correctIndex: 2,
   },
+  {
+    prompt: "Qual é a capital do estado de Pernambuco?",
+    options: ["Fortaleza", "Recife", "Maceió", "Natal"],
+    correctIndex: 1,
+  },
+  {
+    prompt: "Qual elemento da tabela periódica tem o símbolo 'Au'?",
+    options: ["Prata", "Alumínio", "Ouro", "Cobre"],
+    correctIndex: 2,
+  },
+  {
+    prompt: "Quem comandou a expedição portuguesa que chegou ao Brasil em 1500?",
+    options: ["Vasco da Gama", "Pedro Álvares Cabral", "Fernão de Magalhães", "Cristóvão Colombo"],
+    correctIndex: 1,
+  },
+  {
+    prompt: "Nos jogos de Super Mario, quem é o irmão do Mario?",
+    options: ["Toad", "Yoshi", "Luigi", "Wario"],
+    correctIndex: 2,
+  },
+  {
+    prompt: "Qual é o único mamífero capaz de voar de verdade?",
+    options: ["Esquilo-voador", "Morcego", "Pinguim", "Ornitorrinco"],
+    correctIndex: 1,
+  },
+  {
+    prompt: "Qual destes pratos é típico da culinária baiana?",
+    options: ["Feijão tropeiro", "Acarajé", "Churrasco gaúcho", "Pão de queijo"],
+    correctIndex: 1,
+  },
+  {
+    prompt: "Quantas cores formam tradicionalmente o arco-íris?",
+    options: ["5 cores", "6 cores", "7 cores", "8 cores"],
+    correctIndex: 2,
+  },
+  {
+    prompt: "Qual aplicativo ficou famoso pelo ícone de um fantasminha amarelo?",
+    options: ["TikTok", "Snapchat", "Instagram", "Discord"],
+    correctIndex: 1,
+  },
+  {
+    prompt: "Qual é o nome da galáxia onde fica a Terra?",
+    options: ["Andrômeda", "Via Láctea", "Sombrero", "Centauro"],
+    correctIndex: 1,
+  },
+  {
+    prompt: "Quantos jogadores formam um time titular de futebol em campo?",
+    options: ["9 jogadores", "10 jogadores", "11 jogadores", "12 jogadores"],
+    correctIndex: 2,
+  },
+  {
+    prompt: "A que temperatura a água pura ferve ao nível do mar?",
+    options: ["50 °C", "80 °C", "100 °C", "120 °C"],
+    correctIndex: 2,
+  },
+  {
+    prompt: "Qual herói da Marvel usa um escudo feito de Vibranium?",
+    options: ["Homem de Ferro", "Thor", "Capitão América", "Homem-Aranha"],
+    correctIndex: 2,
+  },
+  {
+    prompt: "Qual é a moeda oficial do Japão?",
+    options: ["Yuan", "Won", "Iene", "Rupia"],
+    correctIndex: 2,
+  },
+  {
+    prompt: "Qual animal aparece na nota de R$ 200 do Brasil?",
+    options: ["Onça-pintada", "Arara-vermelha", "Lobo-guará", "Mico-leão-dourado"],
+    correctIndex: 2,
+  },
+  {
+    prompt: "Em qual estação do ano as folhas caem com mais frequência nas zonas temperadas?",
+    options: ["Primavera", "Verão", "Outono", "Inverno"],
+    correctIndex: 2,
+  },
+  {
+    prompt: "Qual atalho no computador serve para 'Copiar' um texto selecionado?",
+    options: ["Ctrl + V", "Ctrl + C", "Ctrl + X", "Ctrl + Z"],
+    correctIndex: 1,
+  },
 ];
+
+function shuffledQuestionOrder(count: number): number[] {
+  const indices = TV_QUIZ_QUESTIONS.map((_, i) => i);
+  for (let i = indices.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = indices[i]!;
+    indices[i] = indices[j]!;
+    indices[j] = tmp;
+  }
+  return indices.slice(0, count);
+}
 
 async function commitRevealRound(db: any, session: any, state: any) {
   const { data: allAnswers } = await db
@@ -287,10 +408,13 @@ export const startTvGame = createServerFn({ method: "POST" })
     await db.from("tv_answers").delete().eq("session_id", session.id);
     await db.from("tv_participants").update({ score: 0 }).eq("session_id", session.id);
 
-    const firstQuestion = TV_QUIZ_QUESTIONS[0]!;
+    const totalRounds = 5;
+    const questionOrder = shuffledQuestionOrder(totalRounds);
+    const firstQuestion = TV_QUIZ_QUESTIONS[questionOrder[0]!]!;
     const newState = {
       round: 1,
-      totalRounds: 5,
+      totalRounds,
+      questionOrder,
       phase: "question", // 'question' | 'reveal' | 'finished'
       prompt: firstQuestion.prompt,
       options: firstQuestion.options,
@@ -473,11 +597,15 @@ export const nextTvRound = createServerFn({ method: "POST" })
       return { ok: true, finished: true };
     }
 
-    const q = TV_QUIZ_QUESTIONS[nextRound - 1];
+    const qIndex = Array.isArray(state.questionOrder)
+      ? state.questionOrder[nextRound - 1]
+      : (nextRound - 1) % TV_QUIZ_QUESTIONS.length;
+    const q = TV_QUIZ_QUESTIONS[qIndex ?? 0];
     if (!q) throw new Error("Rodada inválida.");
     const newState = {
       round: nextRound,
       totalRounds: state.totalRounds ?? 5,
+      questionOrder: state.questionOrder,
       phase: "question",
       prompt: q.prompt,
       options: q.options,

@@ -1,6 +1,6 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState, useRef } from "react";
-import { Loader2, Play, Users, Trophy, Sparkles, ArrowRight, RotateCcw, Volume2, VolumeX, Maximize2, Bot, X, Copy, Eye } from "lucide-react";
+import { Loader2, Play, Users, Trophy, Sparkles, RotateCcw, Volume2, VolumeX, Maximize2, Bot, X, Copy, Eye, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PlayerAvatar } from "@/components/PlayerAvatar";
 import { Confetti } from "@/components/Chrome";
@@ -40,9 +40,11 @@ function TvScreenPage() {
   const [answeredIds, setAnsweredIds] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
   const [timeLeft, setTimeLeft] = useState<number>(25);
+  const [revealLeft, setRevealLeft] = useState<number>(5);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [busy, setBusy] = useState(false);
   const revealedRoundRef = useRef<number | null>(null);
+  const advancedRoundRef = useRef<number | null>(null);
 
   // Compute full controller URL for the QR Code
   const controllerUrl =
@@ -151,7 +153,7 @@ function TvScreenPage() {
 
   useEffect(() => {
     if (!hasPendingBots || !session?.id || !uid || session.host_id !== uid) return;
-    const timer = setTimeout(() => {
+    const interval = setInterval(() => {
       void tvBotStep({ data: { sessionId: session.id } })
         .then((res) => {
           if (res?.acted) {
@@ -161,8 +163,37 @@ function TvScreenPage() {
         })
         .catch(() => {});
     }, 1800);
-    return () => clearTimeout(timer);
-  }, [hasPendingBots, session?.id, session?.host_id, session?.state?.round, answeredIds.length, uid]);
+    return () => clearInterval(interval);
+  }, [hasPendingBots, session?.id, session?.host_id, session?.state?.round, uid]);
+
+  // Automatic transition from reveal phase to next question (no manual button needed)
+  useEffect(() => {
+    if (session?.status !== "playing" || session?.state?.phase !== "reveal") {
+      advancedRoundRef.current = null;
+      return;
+    }
+
+    const roundNum = session.state.round ?? 1;
+    let remaining = 5;
+    setRevealLeft(remaining);
+
+    const interval = setInterval(() => {
+      remaining -= 1;
+      setRevealLeft(Math.max(0, remaining));
+      if (remaining <= 0) {
+        clearInterval(interval);
+        if (session.host_id === uid && advancedRoundRef.current !== roundNum) {
+          advancedRoundRef.current = roundNum;
+          playSound("round");
+          void nextTvRound({ data: { sessionId: session.id } })
+            .then(() => fetchState(true))
+            .catch(() => {});
+        }
+      }
+    }, 1000);
+
+    return () => clearInterval(interval);
+  }, [session?.id, session?.status, session?.state?.phase, session?.state?.round, session?.host_id, uid]);
 
   const toggleFullscreen = () => {
     if (!document.fullscreenElement) {
@@ -520,11 +551,11 @@ function TvScreenPage() {
               })}
             </div>
 
-            {/* Scoreboard Preview */}
-            <div className="flex items-center justify-between rounded-2xl border-2 border-slate-700 bg-slate-800 p-4">
+            {/* Scoreboard Preview & Auto-Advance Countdown */}
+            <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border-2 border-slate-700 bg-slate-800 p-4">
               <div className="flex items-center gap-4">
                 <Trophy className="h-6 w-6 text-sun" />
-                <div className="flex gap-4">
+                <div className="flex flex-wrap gap-4">
                   {participants.slice(0, 4).map((p, rank) => (
                     <div key={p.user_id} className="text-sm">
                       <span className="text-slate-400">#{rank + 1}</span>{" "}
@@ -535,24 +566,12 @@ function TvScreenPage() {
                 </div>
               </div>
 
-              <Button
-                variant="popLime"
-                size="lg"
-                disabled={busy}
-                onClick={async () => {
-                  setBusy(true);
-                  try {
-                    playSound("round");
-                    await nextTvRound({ data: { sessionId: session.id } });
-                  } catch (e: any) {
-                    toast.error(e?.message || "Não foi possível avançar.");
-                  } finally {
-                    setBusy(false);
-                  }
-                }}
-              >
-                Próxima Pergunta <ArrowRight className="h-5 w-5 ml-1" />
-              </Button>
+              <div className="inline-flex items-center gap-2 rounded-xl border border-slate-600 bg-slate-900 px-4 py-2 text-sm font-extrabold text-sun">
+                <Clock className="h-4 w-4 animate-spin" />
+                {(state.round ?? 1) >= (state.totalRounds ?? 5)
+                  ? `Resultado final em ${revealLeft}s…`
+                  : `Próxima pergunta em ${revealLeft}s…`}
+              </div>
             </div>
           </div>
         )}
