@@ -1,11 +1,12 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState, useRef } from "react";
-import { Loader2, Play, Users, Trophy, Sparkles, ArrowRight, RotateCcw, Volume2, VolumeX, Maximize2 } from "lucide-react";
+import { Loader2, Play, Users, Trophy, Sparkles, ArrowRight, RotateCcw, Volume2, VolumeX, Maximize2, Bot, X, Copy, Eye } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PlayerAvatar } from "@/components/PlayerAvatar";
 import { Confetti } from "@/components/Chrome";
 import { QRCodeSvg } from "@/components/QRCodeSvg";
-import { getTvSessionByCode, startTvGame, revealTvRound, nextTvRound } from "@/lib/api/tv.functions";
+import { getTvSessionByCode, startTvGame, revealTvRound, nextTvRound, addTvBot, removeTvBot, tvBotStep } from "@/lib/api/tv.functions";
+import { useUserId } from "@/lib/session";
 import { supabase } from "@/integrations/supabase/client";
 import { playSound, unlockSound, useSoundPreference } from "@/lib/sounds";
 import { pageHead } from "@/lib/metadata";
@@ -32,6 +33,7 @@ function TvScreenPage() {
   const code = rawCode.toUpperCase();
   const navigate = useNavigate();
   const sound = useSoundPreference();
+  const { uid } = useUserId();
 
   const [session, setSession] = useState<any>(null);
   const [participants, setParticipants] = useState<any[]>([]);
@@ -40,6 +42,7 @@ function TvScreenPage() {
   const [timeLeft, setTimeLeft] = useState<number>(25);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [busy, setBusy] = useState(false);
+  const revealedRoundRef = useRef<number | null>(null);
 
   // Compute full controller URL for the QR Code
   const controllerUrl =
@@ -62,8 +65,8 @@ function TvScreenPage() {
   };
 
   useEffect(() => {
-    fetchState();
-  }, [code]);
+    if (uid) fetchState();
+  }, [uid, code]);
 
   // Backup refresh: Smart TV browsers often drop live connections.
   useEffect(() => {
@@ -113,25 +116,53 @@ function TvScreenPage() {
 
   // Timer loop for question phase
   useEffect(() => {
-    if (session?.status !== "playing" || session?.state?.phase !== "question") return;
+    if (session?.status !== "playing" || session?.state?.phase !== "question") {
+      revealedRoundRef.current = null;
+      return;
+    }
 
     const endsAt = session.state.endsAt;
+    const roundNum = session.state.round ?? 1;
     if (!endsAt) return;
 
-    const interval = setInterval(() => {
+    const tick = () => {
       const remaining = Math.max(0, Math.ceil((endsAt - Date.now()) / 1000));
       setTimeLeft(remaining);
 
-      if (remaining === 0) {
-        clearInterval(interval);
+      if (remaining === 0 && revealedRoundRef.current !== roundNum) {
+        revealedRoundRef.current = roundNum;
         playSound("error");
-        // Time expired! Trigger reveal on TV
-        void revealTvRound({ data: { sessionId: session.id } }).catch(() => {});
+        void revealTvRound({ data: { sessionId: session.id } })
+          .then(() => fetchState(true))
+          .catch(() => {});
       }
-    }, 500);
+    };
 
+    tick();
+    const interval = setInterval(tick, 500);
     return () => clearInterval(interval);
-  }, [session?.id, session?.status, session?.state?.phase, session?.state?.endsAt]);
+  }, [session?.id, session?.status, session?.state?.phase, session?.state?.endsAt, session?.state?.round]);
+
+  // Let robots submit answers naturally during question phase
+  const hasPendingBots =
+    session?.status === "playing" &&
+    session?.state?.phase === "question" &&
+    participants.some((p) => p.avatar === "bot" && !answeredIds.includes(p.user_id));
+
+  useEffect(() => {
+    if (!hasPendingBots || !session?.id || !uid || session.host_id !== uid) return;
+    const timer = setTimeout(() => {
+      void tvBotStep({ data: { sessionId: session.id } })
+        .then((res) => {
+          if (res?.acted) {
+            playSound("tick");
+            void fetchState(true);
+          }
+        })
+        .catch(() => {});
+    }, 1800);
+    return () => clearTimeout(timer);
+  }, [hasPendingBots, session?.id, session?.host_id, session?.state?.round, answeredIds.length, uid]);
 
   const toggleFullscreen = () => {
     if (!document.fullscreenElement) {
@@ -166,7 +197,9 @@ function TvScreenPage() {
             <h1 className="font-display text-2xl font-extrabold tracking-wide">
               PONTES <span className="text-primary">PLAY</span> TV
             </h1>
-            <p className="text-xs font-semibold text-slate-400">Modo Segunda Tela</p>
+            <p className="text-xs font-semibold text-slate-400 flex items-center gap-1">
+              <Eye className="h-3.5 w-3.5 text-sun" /> Tela Espectadora · Não conta como jogador
+            </p>
           </div>
         </div>
 
@@ -206,8 +239,8 @@ function TvScreenPage() {
             {/* Left: QR Code and Room Instructions */}
             <div className="flex flex-col items-center text-center p-8 rounded-3xl border-4 border-slate-700 bg-slate-800/80 shadow-2xl">
               <span className="text-sm font-bold uppercase tracking-wider text-primary">Conecte seu celular</span>
-              <h2 className="mt-2 text-3xl font-extrabold sm:text-4xl">Aponte a câmera da TV</h2>
-              <div className="my-6 p-4 bg-white rounded-3xl shadow-xl">
+              <h2 className="mt-2 text-3xl font-extrabold sm:text-4xl">Aponte a câmera do celular</h2>
+              <div className="my-6 p-3 bg-white rounded-3xl shadow-xl">
                 <QRCodeSvg value={controllerUrl} size={240} />
               </div>
               <p className="text-slate-300 text-lg">
@@ -215,37 +248,96 @@ function TvScreenPage() {
                 <span className="font-bold text-primary text-xl">Pontes Play / TV</span> e digite o código{" "}
                 <span className="font-display font-extrabold text-2xl tracking-widest text-sun">{code}</span>
               </p>
+              <Button
+                variant="outline"
+                size="sm"
+                className="mt-4 border-slate-600 bg-slate-900 text-slate-200 hover:bg-slate-700 hover:text-white"
+                onClick={() => {
+                  navigator.clipboard.writeText(controllerUrl);
+                  toast.success("Link do controle copiado!");
+                }}
+              >
+                <Copy className="h-4 w-4 mr-1.5" /> Copiar link do controle
+              </Button>
             </div>
 
             {/* Right: Connected Players List */}
             <div className="flex flex-col justify-between h-full p-8 rounded-3xl border-4 border-slate-700 bg-slate-800/80 shadow-2xl">
               <div>
-                <div className="flex items-center justify-between mb-6">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                   <h3 className="text-2xl font-extrabold flex items-center gap-2">
-                    <Users className="h-6 w-6 text-primary" /> Jogadores Conectados
+                    <Users className="h-6 w-6 text-primary" /> Jogadores ({participants.length}/8)
                   </h3>
-                  <span className="rounded-full bg-primary/20 border border-primary px-3 py-1 font-bold text-sm text-primary">
-                    {participants.length} na sala
-                  </span>
+                  <div className="flex items-center gap-2">
+                    {session.host_id === uid && participants.length < 8 && (
+                      <Button
+                        variant="popLime"
+                        size="sm"
+                        disabled={busy}
+                        onClick={async () => {
+                          setBusy(true);
+                          try {
+                            await addTvBot({ data: { sessionId: session.id } });
+                            await fetchState(true);
+                          } catch (e: any) {
+                            toast.error(e?.message || "Não foi possível adicionar o robô.");
+                          } finally {
+                            setBusy(false);
+                          }
+                        }}
+                      >
+                        <Bot className="h-4 w-4 mr-1" /> + Adicionar robô
+                      </Button>
+                    )}
+                  </div>
                 </div>
+                <p className="mb-4 text-xs text-slate-400">
+                  A TV apenas visualiza a partida. Jogue só com celulares, só com robôs, ou misture os dois!
+                </p>
 
                 {participants.length === 0 ? (
-                  <div className="text-center py-12 text-slate-400">
+                  <div className="text-center py-10 text-slate-400">
                     <Loader2 className="h-8 w-8 animate-spin mx-auto mb-3" />
-                    Aguardando amigos entrarem pelo celular...
+                    Escaneie o QR Code no celular ou adicione robôs acima!
                   </div>
                 ) : (
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 max-h-[360px] overflow-y-auto p-2">
-                    {participants.map((p) => (
-                      <div
-                        key={p.user_id}
-                        className="flex flex-col items-center p-3 rounded-2xl border-2 border-slate-600 bg-slate-900 text-center animate-in fade-in"
-                      >
-                        <PlayerAvatar photoPath={p.photo_path} avatar={p.avatar} size={54} />
-                        <span className="mt-2 font-bold text-base truncate max-w-[120px]">{p.nickname}</span>
-                        <span className="text-xs text-primary font-medium">Pronto ✓</span>
-                      </div>
-                    ))}
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 max-h-[340px] overflow-y-auto p-2">
+                    {participants.map((p) => {
+                      const isBot = p.avatar === "bot";
+                      return (
+                        <div
+                          key={p.user_id}
+                          className="relative flex flex-col items-center p-3 rounded-2xl border-2 border-slate-600 bg-slate-900 text-center animate-in fade-in"
+                        >
+                          {isBot && session.host_id === uid && (
+                            <button
+                              type="button"
+                              aria-label={`Remover ${p.nickname}`}
+                              disabled={busy}
+                              onClick={async () => {
+                                setBusy(true);
+                                try {
+                                  await removeTvBot({ data: { sessionId: session.id, botId: p.user_id } });
+                                  await fetchState(true);
+                                } catch (e: any) {
+                                  toast.error(e?.message || "Não foi possível remover o robô.");
+                                } finally {
+                                  setBusy(false);
+                                }
+                              }}
+                              className="absolute right-1.5 top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-slate-800 text-slate-300 hover:bg-destructive hover:text-white"
+                            >
+                              <X className="h-3.5 w-3.5" />
+                            </button>
+                          )}
+                          <PlayerAvatar photoPath={p.photo_path} avatar={p.avatar} size={54} />
+                          <span className="mt-2 font-bold text-base truncate max-w-[120px]">{p.nickname}</span>
+                          <span className="text-xs text-primary font-medium">
+                            {isBot ? "🤖 Robô pronto" : "Pronto ✓"}
+                          </span>
+                        </div>
+                      );
+                    })}
                   </div>
                 )}
               </div>

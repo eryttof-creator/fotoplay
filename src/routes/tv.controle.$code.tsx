@@ -194,6 +194,7 @@ function TvControllerPage() {
                     >
                       <PlayerAvatar photoPath={p.photo_path} avatar={p.avatar} size={20} />
                       <span>{p.nickname}</span>
+                      {p.avatar === "bot" && <span className="text-[10px] opacity-70">(Robô)</span>}
                     </div>
                   ))}
                 </div>

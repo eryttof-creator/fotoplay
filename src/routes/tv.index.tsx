@@ -1,12 +1,13 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
-import { Tv, Smartphone, Sparkles, QrCode, Play, Users } from "lucide-react";
+import { Tv, Smartphone, Sparkles, Play, Loader2 } from "lucide-react";
 import { TopBar } from "@/components/Chrome";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { ProfileEditor } from "@/components/ProfileEditor";
 import { useMyProfile } from "@/lib/profile";
+import { ensureSession } from "@/lib/session";
 import { createTvSession, joinTvSession } from "@/lib/api/tv.functions";
 import { pageHead } from "@/lib/metadata";
 import { toast } from "sonner";
@@ -58,11 +59,11 @@ function TvHubPage() {
               <ul className="mt-4 space-y-2 text-sm">
                 <li className="flex items-center gap-2">
                   <span className="flex h-5 w-5 items-center justify-center rounded-full bg-accent text-xs font-bold">✓</span>
-                  Gera QR Code e código grande para a sala
+                  A TV é apenas espectadora — não conta como jogador
                 </li>
                 <li className="flex items-center gap-2">
                   <span className="flex h-5 w-5 items-center justify-center rounded-full bg-accent text-xs font-bold">✓</span>
-                  Exibe perguntas e alternativas em tela cheia
+                  Permite adicionar robôs na partida diretamente pela TV
                 </li>
                 <li className="flex items-center gap-2">
                   <span className="flex h-5 w-5 items-center justify-center rounded-full bg-accent text-xs font-bold">✓</span>
@@ -73,10 +74,23 @@ function TvHubPage() {
             <Button
               variant="pop"
               size="xl"
+              disabled={busy}
               className="mt-6 w-full"
-              onClick={() => setModalMode("host_tv")}
+              onClick={async () => {
+                setBusy(true);
+                try {
+                  await ensureSession();
+                  const res = await createTvSession({ data: {} });
+                  toast.success("Sessão da TV aberta! Escaneie o QR Code no celular.");
+                  await navigate({ to: "/tv/$code", params: { code: res.code } });
+                } catch (e: any) {
+                  toast.error(e?.message || "Não foi possível abrir a TV.");
+                } finally {
+                  setBusy(false);
+                }
+              }}
             >
-              <Play className="h-5 w-5" /> CRIAR SESSÃO NA TV
+              {busy ? <Loader2 className="h-5 w-5 animate-spin" /> : <Play className="h-5 w-5" />} CRIAR SESSÃO NA TV
             </Button>
           </div>
 
@@ -123,80 +137,66 @@ function TvHubPage() {
           </h3>
           <div className="grid gap-4 sm:grid-cols-3">
             <div className="rounded-2xl bg-muted p-4">
-              <span className="mb-2 block font-display text-2xl font-extrabold text-primary">1. Crie a sessão</span>
+              <span className="mb-2 block font-display text-2xl font-extrabold text-primary">1. Abra a TV</span>
               <p className="text-sm text-muted-foreground">
-                Abra no navegador da TV ou transmita para a tela. A TV gera um QR Code e um código de 6 letras.
+                A TV fica só como espectadora da partida (não entra como jogador) e mostra um QR Code + código de 6 letras.
               </p>
             </div>
             <div className="rounded-2xl bg-muted p-4">
-              <span className="mb-2 block font-display text-2xl font-extrabold text-primary">2. Escaneie</span>
+              <span className="mb-2 block font-display text-2xl font-extrabold text-primary">2. Conecte ou chame robôs</span>
               <p className="text-sm text-muted-foreground">
-                Cada amigo aponta a câmera do celular para o QR Code da TV ou digita o código na página.
+                Escaneie o QR Code com o celular para jogar — e adicione robôs pela TV se quiser mais competidores!
               </p>
             </div>
             <div className="rounded-2xl bg-muted p-4">
               <span className="mb-2 block font-display text-2xl font-extrabold text-primary">3. Joguem juntos</span>
               <p className="text-sm text-muted-foreground">
-                A pergunta aparece na TV; cada um toca na sua resposta no celular. A TV vibra com a revelação!
+                A pergunta aparece na TV; cada jogador responde no seu celular e o telão revela tudo ao final!
               </p>
             </div>
           </div>
         </section>
       </main>
 
-      {/* Dialog for Host TV or Join Controller */}
-      <Dialog open={!!modalMode} onOpenChange={(open) => !open && setModalMode(null)}>
+      {/* Dialog for Join Controller */}
+      <Dialog open={modalMode === "join_controller"} onOpenChange={(open) => !open && setModalMode(null)}>
         <DialogContent className="max-h-[92vh] overflow-y-auto rounded-3xl border-2 border-ink">
           <DialogHeader>
-            <DialogTitle className="font-display text-2xl">
-              {modalMode === "host_tv" ? "Criar Sessão na TV" : "Entrar como Controle"}
-            </DialogTitle>
+            <DialogTitle className="font-display text-2xl">Entrar como Controle</DialogTitle>
             <DialogDescription>
-              {modalMode === "host_tv"
-                ? "Escolha seu apelido para ser o anfitrião da TV."
-                : "Digite o código exibido na TV e escolha seu perfil de jogador."}
+              Digite o código exibido na TV e escolha seu perfil de jogador.
             </DialogDescription>
           </DialogHeader>
 
-          {profile && modalMode && (
+          {profile && modalMode === "join_controller" && (
             <ProfileEditor
               key={modalMode}
               initial={{ nickname: profile.nickname, avatar: profile.avatar, photo_path: profile.photo_path }}
-              submitLabel={modalMode === "host_tv" ? "Iniciar Sessão na TV" : "Conectar Controle"}
+              submitLabel="Conectar Controle"
               extra={
-                modalMode === "join_controller" ? (
-                  <label className="flex flex-col gap-2">
-                    <span className="text-sm font-bold">Código exibido na TV</span>
-                    <Input
-                      value={tvCode}
-                      onChange={(e) =>
-                        setTvCode(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6))
-                      }
-                      placeholder="Ex: ABC234"
-                      className="h-14 rounded-xl border-2 text-center font-display text-3xl tracking-[0.4em] uppercase"
-                      required
-                    />
-                  </label>
-                ) : undefined
+                <label className="flex flex-col gap-2">
+                  <span className="text-sm font-bold">Código exibido na TV</span>
+                  <Input
+                    value={tvCode}
+                    onChange={(e) =>
+                      setTvCode(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6))
+                    }
+                    placeholder="Ex: ABC234"
+                    className="h-14 rounded-xl border-2 text-center font-display text-3xl tracking-[0.4em] uppercase"
+                    required
+                  />
+                </label>
               }
               onSubmit={async (p) => {
                 setBusy(true);
                 try {
                   await save(p);
-                  if (modalMode === "host_tv") {
-                    const res = await createTvSession({
-                      data: { nickname: p.nickname, avatar: p.avatar, photo_path: p.photo_path },
-                    });
-                    toast.success("Sessão criada! Abrindo painel da TV...");
-                    await navigate({ to: "/tv/$code", params: { code: res.code } });
-                  } else {
-                    if (tvCode.length !== 6) throw new Error("O código da TV tem 6 caracteres.");
-                    const res = await joinTvSession({
-                      data: { code: tvCode, nickname: p.nickname, avatar: p.avatar, photo_path: p.photo_path },
-                    });
-                    toast.success("Conectado à TV com sucesso!");
-                    await navigate({ to: "/tv/controle/$code", params: { code: res.code } });
-                  }
+                  if (tvCode.length !== 6) throw new Error("O código da TV tem 6 caracteres.");
+                  const res = await joinTvSession({
+                    data: { code: tvCode, nickname: p.nickname, avatar: p.avatar, photo_path: p.photo_path },
+                  });
+                  toast.success("Conectado à TV com sucesso!");
+                  await navigate({ to: "/tv/controle/$code", params: { code: res.code } });
                 } catch (e: any) {
                   toast.error(e?.message || "Não foi possível conectar.");
                 } finally {
