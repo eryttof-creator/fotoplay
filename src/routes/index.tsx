@@ -26,10 +26,10 @@ import hero from "@/assets/hero-collage.jpg";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "PONTES PLAY — Minijogos multiplayer com as suas fotos" },
-      { name: "description", content: "Crie uma sala, mande o código para os amigos e jogue Jogo da Velha, Memória e mais usando as fotos de vocês." },
-      { property: "og:title", content: "PONTES PLAY — Seus amigos, suas fotos, seus jogos!" },
-      { property: "og:description", content: "Crie uma sala privada e jogue com seus amigos em tempo real, com as fotos de vocês como peças." },
+      { title: "PONTES PLAY — Minijogos multiplayer para jogar com a galera" },
+      { name: "description", content: "Crie uma sala, mande o código para os amigos e jogue Jogo da Velha, Memória, Stop, Quiz e muito mais em tempo real." },
+      { property: "og:title", content: "PONTES PLAY — Conecte amigos, crie sua sala, dê o play!" },
+      { property: "og:description", content: "Crie uma sala privada e jogue minijogos multiplayer em tempo real com amigos, na TV ou contra robôs." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -79,14 +79,14 @@ function Home() {
               {online === null ? "Conectando…" : `${online} ${online === 1 ? "pessoa online" : "pessoas online"} agora`}
             </div>
             <h1 className="text-5xl font-extrabold leading-[0.95] md:text-7xl">
-              Seus amigos,
+              Conecte amigos,
               <br />
-              <span className="text-primary">suas fotos,</span>
+              <span className="text-primary">crie sua sala,</span>
               <br />
-              seus jogos!
+              dê o play!
             </h1>
             <p className="mt-5 max-w-md text-lg text-muted-foreground">
-              Crie uma sala, mande o código e jogue em tempo real — com a cara de cada um no lugar das peças.
+              Minijogos multiplayer para jogar em tempo real com a galera, no Modo TV ou contra robôs — do seu jeito.
             </p>
             <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2">
               <Button variant="pop" size="xl" onClick={() => setMode("create")}>

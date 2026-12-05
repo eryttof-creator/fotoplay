@@ -84,10 +84,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "PONTES PLAY — Seus amigos, suas fotos, seus jogos!" },
-      { name: "description", content: "Minijogos multiplayer online para amigos, usando as suas fotos como peças." },
+      { title: "PONTES PLAY — Conecte amigos, crie sua sala, dê o play!" },
+      { name: "description", content: "Minijogos multiplayer online para conectar amigos em salas privadas, no Modo TV ou contra robôs." },
       { property: "og:title", content: "PONTES PLAY" },
-      { property: "og:description", content: "Minijogos multiplayer online para amigos, usando as suas fotos como peças." },
+      { property: "og:description", content: "Minijogos multiplayer online para conectar amigos em salas privadas, no Modo TV ou contra robôs." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

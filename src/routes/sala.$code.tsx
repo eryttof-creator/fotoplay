@@ -27,7 +27,7 @@ export const Route = createFileRoute("/sala/$code")({
       { title: `Sala ${params.code.toUpperCase()} — PONTES PLAY` },
       { name: "description", content: "Entre na sala com o código e jogue com seus amigos no PONTES PLAY." },
       { property: "og:title", content: `Bora jogar? Sala ${params.code.toUpperCase()} no PONTES PLAY` },
-      { property: "og:description", content: "Seus amigos, suas fotos, seus jogos! Entre com o código da sala." },
+      { property: "og:description", content: "Conecte amigos, crie sua sala, dê o play! Entre com o código da sala." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
