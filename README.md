@@ -1,4 +1,4 @@
-# Fotoplay
+# Pontes Play
 
 Implement exactly the screenshot and nothing else
 

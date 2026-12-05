@@ -14,7 +14,7 @@ import { friendshipAction, blockAction } from "@/lib/api/social.functions";
 
 export const Route = createFileRoute("/jogador/$username")({
   head: ({ params }) =>
-    pageHead(`@${params.username} — FOTO PLAY`, "Perfil de jogador no FOTO PLAY."),
+    pageHead(`@${params.username} — PONTES PLAY`, "Perfil de jogador no PONTES PLAY."),
   component: PlayerProfilePage,
 });
 

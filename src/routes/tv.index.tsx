@@ -14,7 +14,7 @@ import { toast } from "sonner";
 export const Route = createFileRoute("/tv/")({
   head: () =>
     pageHead(
-      "Modo Televisão — FOTO PLAY",
+      "Modo Televisão — PONTES PLAY",
       "Use sua TV como tela principal para acompanhar os jogos e responda direto pelo celular."
     ),
   component: TvHubPage,
@@ -33,7 +33,7 @@ function TvHubPage() {
       <main className="mx-auto max-w-5xl px-4 py-8 pb-20">
         <div className="mb-10 text-center">
           <div className="mb-4 inline-flex items-center gap-2 rounded-full border-2 border-ink bg-sun px-4 py-1.5 text-sm font-extrabold shadow-pop-sm">
-            <Tv className="h-4 w-4" /> NOVIDADE FOTO PLAY
+            <Tv className="h-4 w-4" /> NOVIDADE PONTES PLAY
           </div>
           <h1 className="text-4xl font-extrabold tracking-tight sm:text-6xl">
             Modo <span className="text-primary">Televisão</span>

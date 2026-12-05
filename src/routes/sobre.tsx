@@ -6,8 +6,8 @@ import { pageHead } from "@/lib/metadata";
 export const Route = createFileRoute("/sobre")({
   head: () =>
     pageHead(
-      "A história por trás do Foto Play",
-      "Conheça Erick Silva, a origem do Foto Play e sua criação em colaboração com Inteligência Artificial.",
+      "A história por trás do Pontes Play",
+      "Conheça Erick Silva, a origem do Pontes Play e sua criação em colaboração com Inteligência Artificial.",
     ),
   component: About,
 });
@@ -27,16 +27,16 @@ function About() {
               Nossa história
             </span>
             <h1 id="story-heading" className="max-w-3xl text-4xl font-extrabold leading-tight sm:text-5xl lg:text-6xl">
-              A história por trás do <span className="text-primary">Foto Play</span>
+              A história por trás do <span className="text-primary">Pontes Play</span>
             </h1>
             <div className="flex items-center gap-3 border-l-4 border-primary pl-4">
               <div>
                 <p className="text-xl font-extrabold">Erick Silva</p>
-                <p className="text-sm font-semibold text-muted-foreground">Idealizador do Foto Play</p>
+                <p className="text-sm font-semibold text-muted-foreground">Idealizador do Pontes Play</p>
               </div>
             </div>
             <p className="max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Por trás do Foto Play existe uma ideia que nasceu da vontade de transformar algo simples em uma experiência divertida. Erick Silva é o idealizador do projeto, um jovem interessado em tecnologia, criatividade e novas possibilidades digitais.
+              Por trás do Pontes Play existe uma ideia que nasceu da vontade de transformar algo simples em uma experiência divertida. Erick Silva é o idealizador do projeto, um jovem interessado em tecnologia, criatividade e novas possibilidades digitais.
             </p>
             <a
               href="#origem"
@@ -51,7 +51,7 @@ function About() {
             <div className="overflow-hidden rounded-[1.5rem] bg-muted">
               <img
                 src="/images/erick-silva.jpg"
-                alt="Retrato de Erick Silva, idealizador do Foto Play"
+                alt="Retrato de Erick Silva, idealizador do Pontes Play"
                 width={900}
                 height={1600}
                 fetchPriority="high"
@@ -63,7 +63,7 @@ function About() {
                 <p className="font-extrabold">Erick Silva</p>
                 <p className="text-sm text-muted-foreground">Idealizador do projeto</p>
               </div>
-              <span className="rounded-full bg-accent px-3 py-1 text-xs font-bold">FOTO PLAY</span>
+              <span className="rounded-full bg-accent px-3 py-1 text-xs font-bold">PONTES PLAY</span>
             </figcaption>
           </figure>
         </section>
@@ -84,7 +84,7 @@ function About() {
           </div>
           <div className="grid gap-5 text-base leading-relaxed text-muted-foreground md:grid-cols-2 md:gap-8">
             <p>
-              O Foto Play nasceu da ideia de explorar uma maneira diferente de jogar pela internet. A proposta era criar um espaço onde fotografias pudessem fazer parte das brincadeiras, tornando cada partida mais pessoal, criativa e divertida.
+              O Pontes Play nasceu da ideia de explorar uma maneira diferente de jogar pela internet. A proposta era criar um espaço onde fotografias pudessem fazer parte das brincadeiras, tornando cada partida mais pessoal, criativa e divertida.
             </p>
             <p>
               A partir dessa ideia, começou a surgir o conceito de uma plataforma de jogos online em que cada pessoa pudesse participar de uma maneira diferente, utilizando sua própria criatividade.
@@ -108,7 +108,7 @@ function About() {
               </h2>
               <div className="mt-5 space-y-4 text-base leading-relaxed text-muted-foreground">
                 <p>
-                  O Foto Play foi desenvolvido integralmente com o auxílio de Inteligência Artificial. Desde a concepção da proposta até a construção do site, a IA participou de todo o processo de desenvolvimento.
+                  O Pontes Play foi desenvolvido integralmente com o auxílio de Inteligência Artificial. Desde a concepção da proposta até a construção do site, a IA participou de todo o processo de desenvolvimento.
                 </p>
                 <p>
                   O projeto representa uma experiência de criação em colaboração entre uma ideia humana e as possibilidades da tecnologia. Erick Silva idealizou o projeto, enquanto a Inteligência Artificial auxiliou na transformação dessa proposta em uma plataforma digital.
@@ -133,7 +133,7 @@ function About() {
             </h2>
           </div>
           <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
-            O Foto Play nasceu com o propósito de tornar os jogos online mais criativos, acessíveis e divertidos. A intenção é oferecer experiências que aproximem pessoas por meio de brincadeiras, interação e tecnologia.
+            O Pontes Play nasceu com o propósito de tornar os jogos online mais criativos, acessíveis e divertidos. A intenção é oferecer experiências que aproximem pessoas por meio de brincadeiras, interação e tecnologia.
           </p>
         </section>
 
@@ -153,7 +153,7 @@ function About() {
             <p>Desenvolvimento realizado integralmente com auxílio de Inteligência Artificial.</p>
             <p>Projeto sem fins lucrativos.</p>
           </div>
-          <p className="mt-6 border-t border-card/20 pt-5 text-xs text-card/70">© 2026 Foto Play. Todos os direitos reservados.</p>
+          <p className="mt-6 border-t border-card/20 pt-5 text-xs text-card/70">© 2026 Pontes Play. Todos os direitos reservados.</p>
         </section>
       </main>
     </div>

@@ -12,7 +12,7 @@ export function Logo({ className = "" }: { className?: string }) {
   return (
     <Link to="/" className={`flex items-center gap-2 font-display text-2xl font-extrabold ${className}`}>
       <span className="flex h-9 w-9 -rotate-6 items-center justify-center rounded-xl border-2 border-ink bg-primary text-primary-foreground shadow-pop-sm">📸</span>
-      <span>FOTO<span className="text-primary">PLAY</span></span>
+      <span>PONTES <span className="text-primary">PLAY</span></span>
     </Link>
   );
 }
@@ -213,7 +213,7 @@ export function TopBar({ right }: { right?: React.ReactNode }) {
   );
 }
 
-/** Real count of people with FOTO PLAY open right now (shared presence channel). */
+/** Real count of people with PONTES PLAY open right now (shared presence channel). */
 export function useOnlineCount() {
   const [count, setCount] = useState<number | null>(null);
   useEffect(() => {
@@ -221,7 +221,7 @@ export function useOnlineCount() {
     let live = true;
     ensureSession().then((uid) => {
       if (!live) return;
-      channel = supabase.channel("fotoplay-online", { config: { presence: { key: uid } } });
+      channel = supabase.channel("pontesplay-online", { config: { presence: { key: uid } } });
       channel
         .on("presence", { event: "sync" }, () => { if (channel) setCount(Object.keys(channel.presenceState()).length); })
         .subscribe((s) => {

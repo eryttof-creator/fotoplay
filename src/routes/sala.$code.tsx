@@ -24,9 +24,9 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/sala/$code")({
   head: ({ params }) => ({
     meta: [
-      { title: `Sala ${params.code.toUpperCase()} — FOTO PLAY` },
-      { name: "description", content: "Entre na sala com o código e jogue com seus amigos no FOTO PLAY." },
-      { property: "og:title", content: `Bora jogar? Sala ${params.code.toUpperCase()} no FOTO PLAY` },
+      { title: `Sala ${params.code.toUpperCase()} — PONTES PLAY` },
+      { name: "description", content: "Entre na sala com o código e jogue com seus amigos no PONTES PLAY." },
+      { property: "og:title", content: `Bora jogar? Sala ${params.code.toUpperCase()} no PONTES PLAY` },
       { property: "og:description", content: "Seus amigos, suas fotos, seus jogos! Entre com o código da sala." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -216,7 +216,7 @@ function Lobby({ room, players, me, history, onEdit, onInvite }: { room: RoomRow
               variant="popPlain"
               size="sm"
               onClick={async () => {
-                if (navigator.share) await navigator.share({ title: "FOTO PLAY", text: `Bora jogar! Código: ${room.code}`, url }).catch(() => {});
+                if (navigator.share) await navigator.share({ title: "PONTES PLAY", text: `Bora jogar! Código: ${room.code}`, url }).catch(() => {});
                 else { navigator.clipboard.writeText(url); toast.success("Link copiado!"); }
               }}
             >

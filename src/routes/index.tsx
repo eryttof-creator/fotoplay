@@ -26,9 +26,9 @@ import hero from "@/assets/hero-collage.jpg";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "FOTO PLAY — Minijogos multiplayer com as suas fotos" },
+      { title: "PONTES PLAY — Minijogos multiplayer com as suas fotos" },
       { name: "description", content: "Crie uma sala, mande o código para os amigos e jogue Jogo da Velha, Memória e mais usando as fotos de vocês." },
-      { property: "og:title", content: "FOTO PLAY — Seus amigos, suas fotos, seus jogos!" },
+      { property: "og:title", content: "PONTES PLAY — Seus amigos, suas fotos, seus jogos!" },
       { property: "og:description", content: "Crie uma sala privada e jogue com seus amigos em tempo real, com as fotos de vocês como peças." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

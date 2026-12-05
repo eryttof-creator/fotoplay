@@ -38,7 +38,7 @@ import { setFavorite } from "@/lib/socialPreferences";
 export const Route = createFileRoute("/amigos")({
   head: () =>
     pageHead(
-      "Amizades — FOTO PLAY",
+      "Amizades — PONTES PLAY",
       "Gerencie seus amigos, aceite solicitações, envie convites para partidas e marque seus favoritos."
     ),
   component: FriendsHub,
@@ -225,7 +225,7 @@ function FriendsHub() {
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
           <div>
             <div className="mb-2 inline-flex items-center gap-1.5 rounded-full border-2 border-ink bg-sky/30 px-3 py-1 text-xs font-bold shadow-pop-sm">
-              <Users className="h-3.5 w-3.5" /> COMUNIDADE FOTO PLAY
+              <Users className="h-3.5 w-3.5" /> COMUNIDADE PONTES PLAY
             </div>
             <h1 className="text-4xl font-extrabold sm:text-5xl">Sistema de Amizades</h1>
             <p className="mt-1 text-muted-foreground">

@@ -1,4 +1,4 @@
-# FOTO PLAY 2.0
+# PONTES PLAY 2.0
 - [x] Preservar jogos e sons e validar testes existentes (19 testes passaram).
 - [x] Rodapé oficial e páginas Termos, Privacidade, Contato e Sobre.
 - [x] Contas por e-mail, recuperação, perfil público e @usuário exclusivo.

@@ -14,10 +14,10 @@ import { useServerFn } from "@tanstack/react-start";
 export const Route = createFileRoute("/perfil")({
   head: () => ({
     meta: [
-      { title: "Meu perfil — FOTO PLAY" },
-      { name: "description", content: "Sua foto, apelido, vitórias, derrotas e jogos favoritos no FOTO PLAY." },
-      { property: "og:title", content: "Meu perfil — FOTO PLAY" },
-      { property: "og:description", content: "Veja suas estatísticas de partidas no FOTO PLAY." },
+      { title: "Meu perfil — PONTES PLAY" },
+      { name: "description", content: "Sua foto, apelido, vitórias, derrotas e jogos favoritos no PONTES PLAY." },
+      { property: "og:title", content: "Meu perfil — PONTES PLAY" },
+      { property: "og:description", content: "Veja suas estatísticas de partidas no PONTES PLAY." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],

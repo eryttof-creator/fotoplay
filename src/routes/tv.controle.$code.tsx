@@ -17,7 +17,7 @@ export const Route = createFileRoute("/tv/controle/$code")({
   head: ({ params }) =>
     pageHead(
       `Controle — TV ${params.code.toUpperCase()}`,
-      "Controle móvel para responder às perguntas do FOTO PLAY na televisão."
+      "Controle móvel para responder às perguntas do PONTES PLAY na televisão."
     ),
   component: TvControllerPage,
 });
@@ -343,7 +343,7 @@ function TvControllerPage() {
       </div>
 
       <footer className="border-t border-border bg-card p-3 text-center text-xs text-muted-foreground">
-        Controle Móvel FOTO PLAY TV · Sincronizado em tempo real
+        Controle Móvel PONTES PLAY TV · Sincronizado em tempo real
       </footer>
     </div>
   );

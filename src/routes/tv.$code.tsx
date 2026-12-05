@@ -15,7 +15,7 @@ export const Route = createFileRoute("/tv/$code")({
   head: ({ params }) =>
     pageHead(
       `TV — Sala ${params.code.toUpperCase()}`,
-      "Tela da TV para acompanhar as rodadas e placar em tempo real no FOTO PLAY."
+      "Tela da TV para acompanhar as rodadas e placar em tempo real no PONTES PLAY."
     ),
   component: TvScreenPage,
 });
@@ -164,7 +164,7 @@ function TvScreenPage() {
           </span>
           <div>
             <h1 className="font-display text-2xl font-extrabold tracking-wide">
-              FOTO<span className="text-primary">PLAY</span> TV
+              PONTES <span className="text-primary">PLAY</span> TV
             </h1>
             <p className="text-xs font-semibold text-slate-400">Modo Segunda Tela</p>
           </div>
@@ -212,7 +212,7 @@ function TvScreenPage() {
               </div>
               <p className="text-slate-300 text-lg">
                 Ou acesse pelo navegador: <br />
-                <span className="font-bold text-primary text-xl">fotoplay / tv</span> e digite o código{" "}
+                <span className="font-bold text-primary text-xl">Pontes Play / TV</span> e digite o código{" "}
                 <span className="font-display font-extrabold text-2xl tracking-widest text-sun">{code}</span>
               </p>
             </div>
@@ -540,7 +540,7 @@ function TvScreenPage() {
 
       {/* TV Footer Bar */}
       <footer className="border-t-2 border-slate-800 bg-slate-950 px-8 py-3 text-center text-xs text-slate-500">
-        FOTO PLAY TV · Acompanhe ao vivo pelo telão e use os celulares como controle interativo
+        PONTES PLAY TV · Acompanhe ao vivo pelo telão e use os celulares como controle interativo
       </footer>
     </div>
   );
